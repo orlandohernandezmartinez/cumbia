@@ -1,0 +1,640 @@
+<style>
+  :root {
+    --bg: #1d1d1b;
+    --panel: #252522;
+    --panel-2: #2d2d2a;
+    --line: #44443f;
+    --text: #f4f4ef;
+    --muted: #bdbdb5;
+    --soft: #8f8f88;
+    --green: #3f741a;
+    --green-bg: #edf8df;
+    --red: #a32d2d;
+    --red-bg: #f7dddd;
+  }
+
+  .wrap {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 28px;
+    min-height: 100vh;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 44px;
+  }
+
+  .metric {
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 24px 28px;
+  }
+
+  .metric-label {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--muted);
+    margin: 0 0 18px;
+    font-weight: 650;
+  }
+
+  .metric-val {
+    font-size: 38px;
+    line-height: 1;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.04em;
+  }
+
+  .section-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin: 42px 0 16px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 26px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    font-size: 26px;
+    font-weight: 800;
+  }
+
+  .cat-header span:last-child {
+    color: var(--muted) !important;
+    font-size: 24px !important;
+    font-weight: 800;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 210px 150px;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 26px;
+    min-height: 64px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row:last-child {
+    border-bottom: none;
+  }
+
+  .row-name {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.05;
+  }
+
+  .row-note {
+    display: block;
+    font-size: 22px;
+    color: var(--soft);
+    font-weight: 650;
+    margin-top: 4px;
+  }
+
+  .row-amount {
+    font-size: 24px;
+    font-weight: 800;
+    text-align: right;
+    color: var(--text);
+  }
+
+  .header-row {
+    display: grid;
+    grid-template-columns: 1fr 210px 210px 150px;
+    gap: 24px;
+    align-items: center;
+    padding: 12px 26px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-row span {
+    font-size: 19px;
+    color: var(--muted);
+    font-weight: 750;
+  }
+
+  .header-row .col-label {
+    width: auto;
+    text-align: center;
+  }
+
+  .header-row span:first-child {
+    text-align: left;
+  }
+
+  .row.income-row,
+  .row.bebida-row {
+    grid-template-columns: 1fr 210px 210px 150px;
+  }
+
+  .slider-row {
+    display: grid;
+    grid-template-columns: auto 1fr 70px;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 26px;
+    background: var(--panel-2);
+  }
+
+  .slider-row label {
+    font-size: 25px;
+    color: var(--muted);
+    font-weight: 800;
+  }
+
+  .slider-val {
+    font-size: 24px;
+    font-weight: 800;
+    text-align: right;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: #6a6a64;
+  }
+
+  input[type="number"] {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text);
+    height: 58px;
+    width: 190px;
+    min-width: 190px;
+    padding: 8px 18px;
+    font-size: 28px;
+    font-weight: 750;
+    text-align: right;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  input[type="number"]:focus {
+    border-color: #77776f;
+  }
+
+  .total-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin: 28px 0 14px;
+  }
+
+  .total-bar span:first-child {
+    font-size: 25px !important;
+    font-weight: 800 !important;
+  }
+
+  .total-val {
+    font-size: 44px;
+    font-weight: 850;
+    letter-spacing: -0.04em;
+  }
+
+  .profit-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin-top: 14px;
+    border: 1px solid;
+  }
+
+  .profit-bar span:first-child {
+    font-size: 25px !important;
+    font-weight: 850 !important;
+  }
+
+  #profit-val {
+    font-size: 38px !important;
+    font-weight: 850 !important;
+  }
+
+  .profit-pos {
+    background: var(--green-bg);
+    border-color: #b9e889;
+    color: var(--green);
+  }
+
+  .profit-neg {
+    background: var(--red-bg);
+    border-color: #f09595;
+    color: var(--red);
+  }
+
+  .badge-new {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .row,
+    .row.income-row,
+    .row.bebida-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      min-width: 100%;
+    }
+
+    .row-amount {
+      text-align: left;
+    }
+
+    .header-row {
+      display: none;
+    }
+  }
+</style>
+
+<div class="wrap">
+
+  <div class="grid-4" id="metrics"></div>
+
+  <div class="section-title">Asistencia proyectada</div>
+  <div class="card">
+    <div class="slider-row">
+      <label>Personas</label>
+      <input type="range" min="200" max="450" step="10" value="350" id="asistencia-slider">
+      <span class="slider-val" id="asistencia-val">350</span>
+    </div>
+  </div>
+
+  <div class="section-title">Costos</div>
+  <div class="card" id="cat-artista"></div>
+  <div class="card" id="cat-venue"></div>
+  <div class="card" id="cat-bebidas"></div>
+  <div class="card" id="cat-comida"></div>
+  <div class="card" id="cat-marketing"></div>
+  <div class="card" id="cat-operacion"></div>
+
+  <div class="total-bar">
+    <span>Total costos estimados</span>
+    <span class="total-val" id="gran-total">$0</span>
+  </div>
+
+  <div class="section-title">Simulador de ingresos</div>
+
+  <div class="card">
+    <div class="cat-header">
+      <span>Boletos</span>
+      <span id="sum-boletos">$0</span>
+    </div>
+    <div class="header-row">
+      <span>Concepto</span>
+      <span class="col-label">Precio</span>
+      <span class="col-label">Cantidad</span>
+      <span class="col-label">Subtotal</span>
+    </div>
+    <div class="row income-row">
+      <span class="row-name">Boleto entrada general</span>
+      <input type="number" id="p_boleto" value="350" step="50" min="0" oninput="render()">
+      <input type="number" id="q_boleto" value="350" step="10" min="0" oninput="render()">
+      <span class="row-amount" id="s_boleto">$0</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="cat-header">
+      <span>Consumo en evento</span>
+      <span id="sum-consumo">$0</span>
+    </div>
+    <div class="header-row">
+      <span>Producto</span>
+      <span class="col-label">Precio</span>
+      <span class="col-label">Unidades</span>
+      <span class="col-label">Subtotal</span>
+    </div>
+
+    <div class="row income-row">
+      <span class="row-name">Cerveza<span class="row-note">por unidad</span></span>
+      <input type="number" id="p_cerv" value="80" step="10" min="0" oninput="render()">
+      <input type="number" id="q_cerv" value="300" step="10" min="0" oninput="render()">
+      <span class="row-amount" id="s_cerv">$0</span>
+    </div>
+
+    <div class="row income-row">
+      <span class="row-name">Cuba<span class="row-note">por vaso</span></span>
+      <input type="number" id="p_cuba" value="120" step="10" min="0" oninput="render()">
+      <input type="number" id="q_cuba" value="200" step="10" min="0" oninput="render()">
+      <span class="row-amount" id="s_cuba">$0</span>
+    </div>
+
+    <div class="row income-row">
+      <span class="row-name">Mezcal<span class="row-note">por copa / shot</span></span>
+      <input type="number" id="p_mezc" value="150" step="10" min="0" oninput="render()">
+      <input type="number" id="q_mezc" value="100" step="10" min="0" oninput="render()">
+      <span class="row-amount" id="s_mezc">$0</span>
+    </div>
+
+    <div class="row income-row">
+      <span class="row-name">Refresco<span class="row-note">por lata / botella</span></span>
+      <input type="number" id="p_ref" value="50" step="5" min="0" oninput="render()">
+      <input type="number" id="q_ref" value="150" step="10" min="0" oninput="render()">
+      <span class="row-amount" id="s_ref">$0</span>
+    </div>
+
+    <div class="row income-row">
+      <span class="row-name">Snacks<span class="row-note">por porción</span></span>
+      <input type="number" id="p_snack" value="80" step="10" min="0" oninput="render()">
+      <input type="number" id="q_snack" value="180" step="10" min="0" oninput="render()">
+      <span class="row-amount" id="s_snack">$0</span>
+    </div>
+  </div>
+
+  <div class="total-bar">
+    <span>Total ingresos estimados</span>
+    <span class="total-val" id="total-ingresos">$0</span>
+  </div>
+
+  <div class="profit-bar" id="profit-bar">
+    <span id="profit-label">Resultado</span>
+    <span id="profit-val">$0</span>
+  </div>
+
+</div>
+
+<script>
+const costos = {
+  artista: {
+    label: 'Artista',
+    rows: [
+      { name:"Fee DJ", val:50000 },
+      { name:"Viáticos DJ", note:"vuelos, hotel", val:10000 },
+    ]
+  },
+  venue: {
+    label: 'Venue',
+    rows: [
+      { name:"Renta del lugar", val:50000 },
+      { name:"Seguridad / personal", note:"2 personas", val:8000, isNew:true },
+      { name:"Limpieza post-evento", val:3000, isNew:true },
+    ]
+  },
+  bebidas: {
+    label: 'Bebidas',
+    rows: [
+      { name:"Cervezas", qty:100, unit:20 },
+      { name:"Mezcal", note:"litros", qty:10, unit:250 },
+      { name:"Agua y refrescos", qty:100, unit:30, isNew:true },
+      { name:"Hielo y materiales", qty:1, unit:1500, isNew:true },
+    ]
+  },
+  comida: {
+    label: 'Comida',
+    rows: [
+      { name:"Botanas / snacks", val:9000, isNew:true },
+    ]
+  },
+  marketing: {
+    label: 'Marketing',
+    rows: [
+      { name:"Publicidad digital", val:5000 },
+      { name:"Diseño gráfico", val:2000, isNew:true },
+      { name:"Boletos e impresión", val:1500, isNew:true },
+    ]
+  },
+  operacion: {
+    label: 'Operación',
+    rows: [
+      { name:"Sonido e iluminación", val:15000, isNew:true },
+      { name:"Permisos municipales", val:3000, isNew:true },
+      { name:"Staff (taquilla, bar)", note:"4 personas", val:6000, isNew:true },
+      { name:"Imprevistos 5%", val:0, isImprevistos:true },
+    ]
+  }
+};
+
+const cVals = {};
+
+Object.entries(costos).forEach(([cat, {rows}]) => {
+  rows.forEach((r, i) => {
+    if (cat !== 'bebidas') {
+      cVals[cat + '_' + i] = r.val;
+    }
+  });
+});
+
+function fmt(n) {
+  return '$' + Math.round(n).toLocaleString('es-MX');
+}
+
+function calcCostoTotal() {
+  let sub = 0;
+
+  Object.entries(costos).forEach(([cat, {rows}]) => {
+    rows.forEach((r, i) => {
+      if (!r.isImprevistos) {
+        if (cat === 'bebidas') {
+          sub += (r.qty || 0) * (r.unit || 0);
+        } else {
+          sub += cVals[cat + '_' + i] || 0;
+        }
+      }
+    });
+  });
+
+  const imp = Math.round(sub * 0.05);
+  const opRows = costos.operacion.rows;
+  cVals['operacion_' + (opRows.length - 1)] = imp;
+
+  return sub + imp;
+}
+
+function buildCostCard(cat, containerId) {
+  const { label, rows } = costos[cat];
+
+  let sub = rows.reduce((acc, r, i) => {
+    if (cat === 'bebidas') {
+      return acc + ((r.qty || 0) * (r.unit || 0));
+    }
+
+    return acc + (cVals[cat + '_' + i] || 0);
+  }, 0);
+
+  let html = `
+    <div class="cat-header">
+      <span>${label}</span>
+      <span id="catsum_${cat}">${fmt(sub)}</span>
+    </div>
+  `;
+
+  if (cat === 'bebidas') {
+    html += `
+      <div class="header-row">
+        <span>Concepto</span>
+        <span class="col-label">Cantidad</span>
+        <span class="col-label">Costo unitario</span>
+        <span class="col-label">Subtotal</span>
+      </div>
+    `;
+  }
+
+  rows.forEach((r, i) => {
+    if (cat === 'bebidas') {
+      html += `
+        <div class="row bebida-row">
+          <span class="row-name">
+            ${r.name}
+            <span class="row-note">${r.note || ''}</span>
+          </span>
+
+          <input
+            type="number"
+            value="${r.qty || 0}"
+            step="1"
+            min="0"
+            oninput="costos.bebidas.rows[${i}].qty=+this.value||0;renderCosts()"
+          >
+
+          <input
+            type="number"
+            value="${r.unit || 0}"
+            step="10"
+            min="0"
+            oninput="costos.bebidas.rows[${i}].unit=+this.value||0;renderCosts()"
+          >
+
+          <span class="row-amount">${fmt((r.qty || 0) * (r.unit || 0))}</span>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="row">
+          <span class="row-name">
+            ${r.name}
+            <span class="row-note">${r.note || ''}</span>
+          </span>
+
+          <input
+            type="number"
+            value="${cVals[cat + '_' + i] || 0}"
+            step="500"
+            min="0"
+            oninput="cVals['${cat}_${i}']=+this.value||0;renderCosts()"
+          >
+
+          <span class="row-amount">${fmt(cVals[cat + '_' + i] || 0)}</span>
+        </div>
+      `;
+    }
+  });
+
+  document.getElementById(containerId).innerHTML = html;
+}
+
+function renderCosts() {
+  ['artista', 'venue', 'bebidas', 'comida', 'marketing', 'operacion'].forEach(cat => {
+    buildCostCard(cat, 'cat-' + cat);
+  });
+
+  render();
+}
+
+function getNum(id) {
+  return +document.getElementById(id).value || 0;
+}
+
+function render() {
+  const personas = +document.getElementById('asistencia-slider').value;
+
+  const costoTotal = calcCostoTotal();
+  document.getElementById('gran-total').textContent = fmt(costoTotal);
+
+  const pairs = [['boleto'], ['cerv'], ['cuba'], ['mezc'], ['ref'], ['snack']];
+  let consumoSum = 0;
+  let boletoSum = 0;
+
+  pairs.forEach(([k]) => {
+    const s = getNum('p_' + k) * getNum('q_' + k);
+    document.getElementById('s_' + k).textContent = fmt(s);
+
+    if (k === 'boleto') {
+      boletoSum = s;
+    } else {
+      consumoSum += s;
+    }
+  });
+
+  document.getElementById('sum-boletos').textContent = fmt(boletoSum);
+  document.getElementById('sum-consumo').textContent = fmt(consumoSum);
+
+  const totalIngresos = boletoSum + consumoSum;
+  document.getElementById('total-ingresos').textContent = fmt(totalIngresos);
+
+  const resultado = totalIngresos - costoTotal;
+  const pb = document.getElementById('profit-bar');
+
+  pb.className = 'profit-bar ' + (resultado >= 0 ? 'profit-pos' : 'profit-neg');
+
+  document.getElementById('profit-label').textContent = resultado >= 0 ? 'Ganancia estimada' : 'Pérdida estimada';
+  document.getElementById('profit-val').textContent = fmt(Math.abs(resultado));
+
+  const cxp = costoTotal / personas;
+
+  document.getElementById('metrics').innerHTML = `
+    <div class="metric">
+      <p class="metric-label">Total costos</p>
+      <p class="metric-val">${fmt(costoTotal)}</p>
+    </div>
+
+    <div class="metric">
+      <p class="metric-label">Total ingresos</p>
+      <p class="metric-val">${fmt(totalIngresos)}</p>
+    </div>
+
+    <div class="metric">
+      <p class="metric-label">Costo / persona</p>
+      <p class="metric-val">${fmt(cxp)}</p>
+    </div>
+
+    <div class="metric">
+      <p class="metric-label">Resultado</p>
+      <p class="metric-val" style="color:${resultado >= 0 ? '#3B6D11' : '#A32D2D'}">
+        ${resultado >= 0 ? '+' : '-'}${fmt(Math.abs(resultado))}
+      </p>
+    </div>
+  `;
+}
+
+document.getElementById('asistencia-slider').addEventListener('input', e => {
+  document.getElementById('asistencia-val').textContent = e.target.value;
+  render();
+});
+
+renderCosts();
+</script>
